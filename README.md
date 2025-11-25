@@ -1,237 +1,139 @@
-🚀 CSV-AI-Mapper
-Local, Offline, Embedding-Powered CSV Semantic Mapping Tool
+Headspace
 
-This tool repairs CSV headers, maps columns into user-provided schemas, or infers new schemas — entirely offline using local sentence-transformer embeddings, no cloud or external LLMs.
+Semantic CSV Understanding — Local, Deterministic, Offline
 
-It works as:
+Headspace is a local CSV processing tool that uses sentence embeddings (MiniLM) to:
 
-🖥 CLI tool
+repair broken or missing headers
 
-🌐 API microservice
+map CSV columns into user-provided schemas
 
-📦 Python library
+or infer a schema automatically (schema discovery mode)
 
-🐳 Docker container
+The system is fully self-contained, runs offline, and requires no cloud or external LLMs.
+It can be used as a CLI tool, Python library, or local API service.
 
-Built for internal teams, CI/CD pipelines, data engineers, and secure/offline environments.
+Key Features
 
-⭐ Quickstart
-1. Install dependencies:
+Header repair (missing, blank, Excel-corrupted, or misaligned columns)
+
+Local embedding-based column understanding
+
+Schema Mapping Mode (map CSV → schema)
+
+Schema Discovery Mode (generate schema when none exists)
+
+Business context injection for better semantic accuracy
+
+Deterministic scoring and ambiguity reporting
+
+CLI, API, Docker, and Python library support
+
+All configuration stored locally (schemas, contexts, domains)
+
+Quickstart
+Install dependencies:
 pip install -r requirements.txt
 
-2. Run a simple schema-mapping command:
+Basic schema mapping:
 python -m csv_ai_mapper schema-map \
   --input examples/sample.csv \
   --schema schemas/example_schema.yaml \
   --output-csv examples/sample_mapped.csv \
   --context-file contexts/context.txt
 
-3. Run schema discovery mode:
+Schema discovery:
 python -m csv_ai_mapper schema-map \
   --input examples/logistics_orders.csv \
   --output-csv examples/logistics_orders_repaired.csv \
   --report-json examples/logistics_discovery.json \
   --context-file contexts/context_logistics.txt
 
-📂 Project Structure
-csv-ai-mapper/
-│
-├── csv_ai_mapper/           # Core library / CLI / API
-├── examples/                # Sample CSV inputs + generated outputs
-│   ├── sample.csv
-│   ├── hr_employees.csv
-│   └── logistics_orders.csv
-│
-├── schemas/                 # Example schemas (YAML)
-│   ├── example_schema.yaml
-│   ├── hr_employees.yaml
-│   └── logistics_orders.yaml
-│
-├── contexts/                # Business context text files
-│   ├── context.txt
-│   ├── context_hr.txt
-│   └── context_logistics.txt
-│
-├── run_cli_examples.ps1     # Demo: run all CLI examples (PowerShell)
-├── run_cli_examples.cmd     # Demo: run all CLI examples (CMD)
-├── run_api_client.ps1       # Demo: run API client examples
-├── run_all_examples.py      # Library-powered examples
-└── README.md
 
-💡 Features
-✔ 1. Local semantic matching
+CLI Usage
+Run all examples (recommended)
 
-Uses a fast local MiniLM embedding model to match CSV headers + sample values with schema fields + descriptions.
-
-✔ 2. Schema Mode
-
-Provide a schema → get a mapped CSV with confidence scores and ambiguity flags.
-
-✔ 3. Discovery Mode
-
-No schema? No problem.
-The tool infers a schema, proposes column names & types, and repairs the CSV.
-
-✔ 4. Context-aware matching
-
-Extra "business context" text improves similarity scoring.
-
-✔ 5. Embeddings + heuristics = explainable AI
-
-Deterministic, debuggable, offline — not dependent on LLM guesswork.
-
-✔ 6. Works everywhere
-
-✔ Local
-✔ CI/CD
-✔ Kubernetes
-✔ Air-gapped networks
-✔ Windows/Mac/Linux
-✔ Docker
-
-🖥️ 1. Running the CLI examples
 PowerShell:
+
 .\run_cli_examples.ps1
 
+
 CMD:
+
 run_cli_examples.cmd
 
+Schema Mapping (one-line example)
+python -m csv_ai_mapper schema-map \
+  --input examples/hr_employees.csv \
+  --schema schemas/hr_employees.yaml \
+  --output-csv examples/hr_employees_mapped.csv \
+  --context-file contexts/context_hr.txt
 
-This runs:
+Discovery Mode (one-line example)
+python -m csv_ai_mapper schema-map \
+  --input examples/logistics_orders.csv \
+  --output-csv examples/logistics_orders_repaired.csv \
+  --context-file contexts/context_logistics.txt
 
-sample.csv → schema mapping + discovery
-
-hr_employees.csv → schema mapping + discovery
-
-logistics_orders.csv → schema mapping + discovery
-
-Outputs appear in examples/.
-
-⚡ 2. One-Line CLI Usage
-Schema Mode
-python -m csv_ai_mapper schema-map --input examples/hr_employees.csv --schema schemas/hr_employees.yaml --output-csv examples/hr_employees_mapped.csv --report-json examples/hr_employees_report.json --context-file contexts/context_hr.txt
-
-Discovery Mode
-python -m csv_ai_mapper schema-map --input examples/logistics_orders.csv --output-csv examples/logistics_orders_repaired.csv --report-json examples/logistics_orders_discovery.json --context-file contexts/context_logistics.txt
-
-🌐 3. Running the API Service
-
-Start the FastAPI server:
-
+API Usage
+Start the API service:
 python -m csv_ai_mapper serve-api --host 0.0.0.0 --port 8000
 
 
-Open interactive docs:
+Interactive API documentation:
 
-👉 http://localhost:8000/docs
+http://localhost:8000/docs
 
-🧪 4. Running the API Example Client
-
-In a second terminal:
-
+Run the API client example:
 python examples/api_client_example.py
 
 
-Outputs:
+Outputs are written to:
 
 examples/api_hr_report.json
 examples/api_logistics_suggested_schema.json
 
-🔧 5. Manual API Usage
-Schema Mode (curl)
+Manual API call (schema mode):
 curl -X POST "http://localhost:8000/schema-map" \
   -F "file=@examples/hr_employees.csv" \
   -F "schema_file=@schemas/hr_employees.yaml" \
-  -F "context=HR dataset"
+  -F "context=HR data import"
 
-Discovery Mode (curl)
+Manual API call (discovery mode):
 curl -X POST "http://localhost:8000/schema-map" \
   -F "file=@examples/logistics_orders.csv" \
-  -F "context=Outbound logistics"
+  -F "context=Outbound logistics export"
 
-🐳 6. Docker Usage
+Docker Usage
 Build:
-docker build -t csv-ai-mapper .
+docker build -t headspace .
 
-CLI through Docker:
-docker run --rm -v ${PWD}:/data csv-ai-mapper \
+CLI via Docker:
+docker run --rm -v ${PWD}:/data headspace \
   schema-map --input /data/examples/sample.csv \
-    --schema /data/schemas/example_schema.yaml \
-    --output-csv /data/examples/sample_mapped_docker.csv \
-    --context-file /data/contexts/context.txt
+             --schema /data/schemas/example_schema.yaml \
+             --output-csv /data/examples/sample_mapped_docker.csv \
+             --context-file /data/contexts/context.txt
 
-API through Docker:
-docker run --rm -p 8000:8000 csv-ai-mapper serve-api
+API via Docker:
+docker run --rm -p 8000:8000 headspace serve-api
 
-🧠 Architecture Overview
-                +---------------------------+
-                |   csv-ai-mapper CLI/API   |
-                +---------------------------+
-                               |
-                               v
-                  +-------------------------+
-                  |   CSV Preprocessing     |
-                  | - header repair         |
-                  | - placeholder detection |
-                  +-------------------------+
-                               |
-                               v
-                   +-----------------------+
-                   | Local Embedding Model |
-                   |  (MiniLM / Sentence-  |
-                   |    Transformers)      |
-                   +-----------------------+
-                               |
-                +--------------+---------------+
-                |                              |
-                v                              v
-     +----------------------+       +------------------------+
-     |   Schema Mode        |       |   Discovery Mode       |
-     | - match columns      |       | - infer column roles   |
-     | - apply mapping      |       | - generate schema      |
-     +----------------------+       +------------------------+
-                |                              |
-                v                              v
-       +------------------+           +------------------+
-       | Mapped CSV       |           | Repaired CSV     |
-       | JSON report      |           | Suggested schema |
-       +------------------+           +------------------+
+Limitations
 
-🔍 How This Differs from the Original Lambda Version
-Feature	Original Lambda	CSV-AI-Mapper
-AI engine	Claude (LLM guessing)	Local embeddings (deterministic)
-Cloud dependency	Heavy (S3, Lambda, Bedrock)	None (offline)
-Deployment	Lambda-only	CLI, API, Python, Docker
-Schema	Hard-coded	User-provided (YAML/JSON)
-Business context	Injected into prompt	Structured param
-Deterministic?	❌ No	✔ Yes
-Explainable?	❌ No	✔ Yes (scores)
-Schema discovery	❌ No	✔ Yes
-Costs	AWS charges	Free local
-Data privacy	Goes to Bedrock	Never leaves machine
-Extendability	Hard	Easy: edit schemas/contexts
+While effective and deterministic, embedding-based semantic analysis has boundaries:
 
-Short version:
+Cannot infer meaning where no semantic signal exists (e.g. random IDs)
 
-The Lambda used an LLM in the cloud to “guess”.
-This tool uses embeddings locally to “understand”.
+Weak on purely numeric fields with no textual context
 
-🏁 Summary
+Requires multiple sample rows for reliable inference
 
-CSV-AI-Mapper is a portable, auditable, extensible, and AI-powered column-mapping component.
+Cannot interpret relationships between columns (e.g. amount + currency pairs)
 
-You can run it:
+Ambiguous or very similar schema fields may require human review
 
-from the command line
+Mixed-type columns reduce semantic clarity
 
-inside CI/CD
+Quality of schema descriptions and context influences accuracy
 
-as an internal microservice
-
-as a local library
-
-inside Docker
-
-completely offline
-
-It is designed to help multiple teams easily clean, normalize, and map their CSV data.
+Headspace replaces LLM prompt-guessing with deterministic semantic scoring.
