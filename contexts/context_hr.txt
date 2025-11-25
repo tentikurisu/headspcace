@@ -1,0 +1,3 @@
+Business case: HR employee master data extracted from the HRIS system.
+Each row represents one employee and includes identifiers, contact details, and compensation.
+The dataset is used for headcount reporting, budgeting and access provisioning

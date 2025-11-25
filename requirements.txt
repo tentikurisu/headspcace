@@ -1,0 +1,7 @@
+pandas
+sentence-transformers
+rapidfuzz
+pyyaml
+fastapi
+uvicorn[standard]
+requests

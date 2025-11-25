@@ -1,0 +1,6 @@
+# Sample HR employee master data with inconsistent headers
+Emp ID,First,Last,Email Address,Dept,Title,Start,Base Pay,Type,Office
+E001,Alice,Smith,alice.smith@example.com,Engineering,Senior Engineer,2021-04-12,85000,permanent,London
+E002,Bob,Jones,bob.jones@example.com,HR,HR Business Partner,2020-09-01,62000,permanent,Remote
+E003,Charlie,Brown,charlie.brown@example.com,Engineering,Junior Engineer,2023-01-15,45000,intern,Berlin
+E004,Dana,Lee,dana.lee@example.com,Finance,Finance Manager,2019-06-30,90000,permanent,London

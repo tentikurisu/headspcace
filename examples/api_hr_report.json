@@ -1,0 +1,475 @@
+{
+  "summary": {
+    "total_columns": 10,
+    "mapped": 6,
+    "ambiguous": 4,
+    "unmapped": 0
+  },
+  "columns": [
+    {
+      "raw_column": "Emp ID",
+      "chosen_field": "employee_id",
+      "status": "ambiguous",
+      "best_score": 0.6708024319480448,
+      "second_best_score": 0.6200570978901603,
+      "candidates": [
+        {
+          "schema_field": "employee_id",
+          "score": 0.6708024319480448,
+          "embed_score": 0.7533695697784424,
+          "name_score": 0.5882352941176471
+        },
+        {
+          "schema_field": "email",
+          "score": 0.6200570978901603,
+          "embed_score": 0.6946596503257751,
+          "name_score": 0.5454545454545454
+        },
+        {
+          "schema_field": "employment_type",
+          "score": 0.4624095048223223,
+          "embed_score": 0.6391047239303589,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "department",
+          "score": 0.461721271276474,
+          "embed_score": 0.673442542552948,
+          "name_score": 0.25
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.43291279673576355,
+          "embed_score": 0.7408255934715271,
+          "name_score": 0.125
+        }
+      ],
+      "samples": [
+        "E001",
+        "E002",
+        "E003",
+        "E004"
+      ]
+    },
+    {
+      "raw_column": "First",
+      "chosen_field": "first_name",
+      "status": "mapped",
+      "best_score": 0.7467093666394552,
+      "second_best_score": 0.5329495753560747,
+      "candidates": [
+        {
+          "schema_field": "first_name",
+          "score": 0.7467093666394552,
+          "embed_score": 0.8267520666122437,
+          "name_score": 0.6666666666666667
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.5329495753560747,
+          "embed_score": 0.7801848649978638,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "job_title",
+          "score": 0.5197958435331071,
+          "embed_score": 0.7538774013519287,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "department",
+          "score": 0.49704451163609825,
+          "embed_score": 0.7274223566055298,
+          "name_score": 0.2666666666666667
+        },
+        {
+          "schema_field": "start_date",
+          "score": 0.4743412514527639,
+          "embed_score": 0.6820158362388611,
+          "name_score": 0.2666666666666667
+        }
+      ],
+      "samples": [
+        "Alice",
+        "Bob",
+        "Charlie",
+        "Dana"
+      ]
+    },
+    {
+      "raw_column": "Last",
+      "chosen_field": "last_name",
+      "status": "mapped",
+      "best_score": 0.6960764412696545,
+      "second_best_score": 0.583013653755188,
+      "candidates": [
+        {
+          "schema_field": "last_name",
+          "score": 0.6960764412696545,
+          "embed_score": 0.7767682671546936,
+          "name_score": 0.6153846153846154
+        },
+        {
+          "schema_field": "location",
+          "score": 0.583013653755188,
+          "embed_score": 0.666027307510376,
+          "name_score": 0.5
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.536353119782039,
+          "embed_score": 0.7869919538497925,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "department",
+          "score": 0.4891538407121386,
+          "embed_score": 0.6925933957099915,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "start_date",
+          "score": 0.4792502905641283,
+          "embed_score": 0.672786295413971,
+          "name_score": 0.2857142857142857
+        }
+      ],
+      "samples": [
+        "Smith",
+        "Jones",
+        "Brown",
+        "Lee"
+      ]
+    },
+    {
+      "raw_column": "Email Address",
+      "chosen_field": "email",
+      "status": "mapped",
+      "best_score": 0.6643792258368598,
+      "second_best_score": 0.5042653990828473,
+      "candidates": [
+        {
+          "schema_field": "email",
+          "score": 0.6643792258368598,
+          "embed_score": 0.7732028961181641,
+          "name_score": 0.5555555555555556
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.5042653990828473,
+          "embed_score": 0.7476612329483032,
+          "name_score": 0.26086956521739135
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.503722142089497,
+          "embed_score": 0.7347170114517212,
+          "name_score": 0.2727272727272727
+        },
+        {
+          "schema_field": "employee_id",
+          "score": 0.47579705715179443,
+          "embed_score": 0.7015941143035889,
+          "name_score": 0.25
+        },
+        {
+          "schema_field": "department",
+          "score": 0.467010946377464,
+          "embed_score": 0.6731523275375366,
+          "name_score": 0.26086956521739135
+        }
+      ],
+      "samples": [
+        "alice.smith@example.com",
+        "bob.jones@example.com",
+        "charlie.brown@example.com",
+        "dana.lee@example.com"
+      ]
+    },
+    {
+      "raw_column": "Dept",
+      "chosen_field": "department",
+      "status": "mapped",
+      "best_score": 0.6936223975249699,
+      "second_best_score": 0.540933080514272,
+      "candidates": [
+        {
+          "schema_field": "department",
+          "score": 0.6936223975249699,
+          "embed_score": 0.8158162236213684,
+          "name_score": 0.5714285714285714
+        },
+        {
+          "schema_field": "employee_id",
+          "score": 0.540933080514272,
+          "embed_score": 0.8151994943618774,
+          "name_score": 0.2666666666666667
+        },
+        {
+          "schema_field": "employment_type",
+          "score": 0.5341239634313082,
+          "embed_score": 0.7524584531784058,
+          "name_score": 0.3157894736842105
+        },
+        {
+          "schema_field": "start_date",
+          "score": 0.5038481141839708,
+          "embed_score": 0.721981942653656,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "email",
+          "score": 0.4980715877479977,
+          "embed_score": 0.7739209532737732,
+          "name_score": 0.2222222222222222
+        }
+      ],
+      "samples": [
+        "Engineering",
+        "HR",
+        "Engineering",
+        "Finance"
+      ]
+    },
+    {
+      "raw_column": "Title",
+      "chosen_field": "job_title",
+      "status": "mapped",
+      "best_score": 0.7627675448145186,
+      "second_best_score": 0.6193724393844604,
+      "candidates": [
+        {
+          "schema_field": "job_title",
+          "score": 0.7627675448145186,
+          "embed_score": 0.8112493753433228,
+          "name_score": 0.7142857142857143
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.6193724393844604,
+          "embed_score": 0.8387448787689209,
+          "name_score": 0.4
+        },
+        {
+          "schema_field": "email",
+          "score": 0.5832991421222686,
+          "embed_score": 0.7665982842445374,
+          "name_score": 0.4
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.5514588441167558,
+          "embed_score": 0.8172034025192261,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "start_date",
+          "score": 0.5504589796066284,
+          "embed_score": 0.7009179592132568,
+          "name_score": 0.4
+        }
+      ],
+      "samples": [
+        "Senior Engineer",
+        "HR Business Partner",
+        "Junior Engineer",
+        "Finance Manager"
+      ]
+    },
+    {
+      "raw_column": "Start",
+      "chosen_field": "start_date",
+      "status": "mapped",
+      "best_score": 0.7155214448769888,
+      "second_best_score": 0.5437334597110748,
+      "candidates": [
+        {
+          "schema_field": "start_date",
+          "score": 0.7155214448769888,
+          "embed_score": 0.7643762230873108,
+          "name_score": 0.6666666666666667
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.5437334597110748,
+          "embed_score": 0.6874669194221497,
+          "name_score": 0.4
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.5318631657532283,
+          "embed_score": 0.6351549029350281,
+          "name_score": 0.4285714285714286
+        },
+        {
+          "schema_field": "salary",
+          "score": 0.5214037217877128,
+          "embed_score": 0.4973528981208801,
+          "name_score": 0.5454545454545454
+        },
+        {
+          "schema_field": "department",
+          "score": 0.4936989665031433,
+          "embed_score": 0.5873979330062866,
+          "name_score": 0.4
+        }
+      ],
+      "samples": [
+        "2021-04-12",
+        "2020-09-01",
+        "2023-01-15",
+        "2019-06-30"
+      ]
+    },
+    {
+      "raw_column": "Base Pay",
+      "chosen_field": "salary",
+      "status": "ambiguous",
+      "best_score": 0.5806802340916225,
+      "second_best_score": 0.5148981616777533,
+      "candidates": [
+        {
+          "schema_field": "salary",
+          "score": 0.5806802340916225,
+          "embed_score": 0.7327890396118164,
+          "name_score": 0.4285714285714286
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.5148981616777533,
+          "embed_score": 0.6768551468849182,
+          "name_score": 0.3529411764705882
+        },
+        {
+          "schema_field": "employee_id",
+          "score": 0.4972668352879976,
+          "embed_score": 0.6787441968917847,
+          "name_score": 0.3157894736842105
+        },
+        {
+          "schema_field": "department",
+          "score": 0.4663845996061961,
+          "embed_score": 0.5994358658790588,
+          "name_score": 0.33333333333333337
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.4584485954708523,
+          "embed_score": 0.6946749687194824,
+          "name_score": 0.2222222222222222
+        }
+      ],
+      "samples": [
+        "85000",
+        "62000",
+        "45000",
+        "90000"
+      ]
+    },
+    {
+      "raw_column": "Type",
+      "chosen_field": "employment_type",
+      "status": "ambiguous",
+      "best_score": 0.5964432641079551,
+      "second_best_score": 0.5273866149095389,
+      "candidates": [
+        {
+          "schema_field": "employment_type",
+          "score": 0.5964432641079551,
+          "embed_score": 0.7718338966369629,
+          "name_score": 0.42105263157894735
+        },
+        {
+          "schema_field": "last_name",
+          "score": 0.5273866149095389,
+          "embed_score": 0.74708092212677,
+          "name_score": 0.3076923076923077
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.5262334431920732,
+          "embed_score": 0.7667526006698608,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "job_title",
+          "score": 0.5207827182916495,
+          "embed_score": 0.7338731288909912,
+          "name_score": 0.3076923076923077
+        },
+        {
+          "schema_field": "employee_id",
+          "score": 0.5158705194791158,
+          "embed_score": 0.7650743722915649,
+          "name_score": 0.2666666666666667
+        }
+      ],
+      "samples": [
+        "permanent",
+        "permanent",
+        "intern",
+        "permanent"
+      ]
+    },
+    {
+      "raw_column": "Office",
+      "chosen_field": "job_title",
+      "status": "ambiguous",
+      "best_score": 0.574183177947998,
+      "second_best_score": 0.5702500939369202,
+      "candidates": [
+        {
+          "schema_field": "job_title",
+          "score": 0.574183177947998,
+          "embed_score": 0.7483663558959961,
+          "name_score": 0.4
+        },
+        {
+          "schema_field": "first_name",
+          "score": 0.5702500939369202,
+          "embed_score": 0.7655001878738403,
+          "name_score": 0.375
+        },
+        {
+          "schema_field": "location",
+          "score": 0.5322948481355394,
+          "embed_score": 0.7788754105567932,
+          "name_score": 0.2857142857142857
+        },
+        {
+          "schema_field": "employee_id",
+          "score": 0.4930226276902592,
+          "embed_score": 0.7507511377334595,
+          "name_score": 0.23529411764705888
+        },
+        {
+          "schema_field": "email",
+          "score": 0.45921566811474884,
+          "embed_score": 0.7366131544113159,
+          "name_score": 0.18181818181818177
+        }
+      ],
+      "samples": [
+        "London",
+        "Remote",
+        "Berlin",
+        "London"
+      ]
+    }
+  ],
+  "mode": "schema",
+  "schema_name": "hr_employees",
+  "placeholder_headers_added": false,
+  "source_columns": [
+    "Emp ID",
+    "First",
+    "Last",
+    "Email Address",
+    "Dept",
+    "Title",
+    "Start",
+    "Base Pay",
+    "Type",
+    "Office"
+  ]
+}

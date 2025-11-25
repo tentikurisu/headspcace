@@ -1,0 +1,3 @@
+Business case: Example customer transaction dataset for internal analytics.
+Each row represents one transaction made by a customer in one of our systems.
+This file is used for downstream reporting and risk modelling.

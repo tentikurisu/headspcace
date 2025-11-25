@@ -1,0 +1,5 @@
+# Sample logistics outbound orders with messy headers
+Order No,Ship ID,Recipient,Street + No.,ZIP,Country Code,SKU,Qty,Sent,Logistics Provider,Track No,Current Status
+1001,SHP-001,Acme Corp,"123 High Street",SW1A 1AA,GB,SKU-001,10,2024-01-10,DHL,JD000111222333,"dispatched"
+1002,SHP-002,Globex Inc.,"42 Market Road",10115,DE,SKU-002,5,2024-01-11,UPS,1Z999AA10123456784,"in_transit"
+1003,SHP-003,Initech,"500 Tech Park",94016,US,SKU-003,2,2024-01-12,FEDEX,449044304137821,"delivered"

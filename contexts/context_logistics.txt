@@ -1,0 +1,3 @@
+Business case: Outbound warehouse shipments extracted from the warehouse management system.
+Each row represents one line item in a shipment, including order identifiers, address details and carrier tracking.
+The dataset is used for delivery performance reporting and customer service investigations.

@@ -1,0 +1,4 @@
+customer_id,transaction_id,transaction_date,amount,currency,description,category
+C001,,2024-01-01,50.00,GBP,Grocery store,food
+C001,,2024-01-02,1200.00,GBP,Rent payment,rent
+C002,,2024-01-03,15.99,EUR,Music subscription,entertainment

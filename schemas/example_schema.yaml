@@ -1,0 +1,31 @@
+name: example_customer_transactions
+description: Example schema for customer transaction-like data. Replace with your own.
+
+fields:
+  - name: customer_id
+    description: Unique identifier of the customer
+    type: string
+
+  - name: transaction_id
+    description: Unique identifier of the transaction
+    type: string
+
+  - name: transaction_date
+    description: Date when the transaction took place
+    type: date
+
+  - name: amount
+    description: Monetary amount of the transaction
+    type: float
+
+  - name: currency
+    description: Currency code (e.g. GBP, EUR, USD)
+    type: string
+
+  - name: description
+    description: Free-text description or memo for the transaction
+    type: string
+
+  - name: category
+    description: High-level transaction category (e.g. food, rent, salary)
+    type: string

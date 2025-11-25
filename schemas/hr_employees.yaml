@@ -1,0 +1,43 @@
+name: hr_employees
+description: Example schema for employee master data records.
+
+fields:
+  - name: employee_id
+    description: Unique identifier for the employee
+    type: string
+
+  - name: first_name
+    description: Employee's given name
+    type: string
+
+  - name: last_name
+    description: Employee's family name
+    type: string
+
+  - name: email
+    description: Work email address
+    type: string
+
+  - name: department
+    description: Department or team the employee belongs to
+    type: string
+
+  - name: job_title
+    description: Employee's job title
+    type: string
+
+  - name: start_date
+    description: Employment start date
+    type: date
+
+  - name: salary
+    description: Annual base salary (in local currency)
+    type: float
+
+  - name: employment_type
+    description: Type of employment (e.g. permanent, contractor, intern)
+    type: string
+
+  - name: location
+    description: Primary work location (office / city / region)
+    type: string

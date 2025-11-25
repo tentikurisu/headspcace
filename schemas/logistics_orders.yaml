@@ -1,0 +1,51 @@
+name: logistics_orders
+description: Example schema for outbound warehouse orders / shipments.
+
+fields:
+  - name: order_id
+    description: Unique identifier for the customer order
+    type: string
+
+  - name: shipment_id
+    description: Unique identifier for the shipment or consignment
+    type: string
+
+  - name: customer_name
+    description: Name of the customer receiving the shipment
+    type: string
+
+  - name: address_line
+    description: Primary address line for delivery
+    type: string
+
+  - name: postal_code
+    description: Postal code / ZIP code of the delivery address
+    type: string
+
+  - name: country
+    description: Country of delivery
+    type: string
+
+  - name: item_sku
+    description: Stock keeping unit identifier for the item
+    type: string
+
+  - name: quantity
+    description: Quantity of the item in the shipment
+    type: integer
+
+  - name: dispatch_date
+    description: Date when the shipment was dispatched from the warehouse
+    type: date
+
+  - name: carrier
+    description: Name of the logistics carrier (e.g. DHL, UPS)
+    type: string
+
+  - name: tracking_number
+    description: Tracking number provided by the carrier
+    type: string
+
+  - name: status
+    description: Shipment status (e.g. dispatched, in_transit, delivered)
+    type: string

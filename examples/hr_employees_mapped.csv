@@ -1,0 +1,5 @@
+employee_id,first_name,last_name,email,department,job_title,job_title,start_date,salary,employment_type,location
+E001,Alice,Smith,alice.smith@example.com,Engineering,Senior Engineer,London,2021-04-12,85000,permanent,
+E002,Bob,Jones,bob.jones@example.com,HR,HR Business Partner,Remote,2020-09-01,62000,permanent,
+E003,Charlie,Brown,charlie.brown@example.com,Engineering,Junior Engineer,Berlin,2023-01-15,45000,intern,
+E004,Dana,Lee,dana.lee@example.com,Finance,Finance Manager,London,2019-06-30,90000,permanent,
